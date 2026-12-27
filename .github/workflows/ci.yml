@@ -1,0 +1,19 @@
+name: CI — check & build
+# Every push (any branch) and pull request: install from the lockfile and run
+# the full build, which also type-checks the site. This workflow never deploys:
+# Vercel deploys master to production, and other branches as previews, on its own.
+# A red run here means the deploy likely has a problem — fix first.
+on:
+  push: { branches: ['**'] }
+  pull_request: {}
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '26', cache: npm } # same major version as Vercel
+      - run: npm ci
+      - name: Build (includes the type-check)
+        run: npm run build
