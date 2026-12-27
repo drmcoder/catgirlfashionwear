@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist } from "next/font/google";
+import { description, shop } from "./shop";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,29 +8,33 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = `${shop.name} | Fashion Store in Sanjauli, Shimla`;
 
 export const metadata: Metadata = {
-  title: "CatGirl Fashion Wear | Trendy Cat-Inspired Fashion",
-  description: "Discover unique cat-inspired fashion wear. Trendy, cute, and comfortable clothing for the modern cat lover. Shop our exclusive collection now!",
-  keywords: "cat fashion, kawaii clothing, cat lover fashion, trendy cat wear, cute fashion, anime style",
+  metadataBase: new URL(shop.url),
+  title,
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "CatGirl Fashion Wear",
-    description: "Trendy cat-inspired fashion for the modern cat lover",
+    title,
+    description,
+    url: "/",
+    siteName: shop.name,
+    locale: "en_IN",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fdf6f9",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en-IN" className={`${geistSans.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

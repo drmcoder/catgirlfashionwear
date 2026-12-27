@@ -1,30 +1,28 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --background: #fdf6f9;
-  --foreground: #1a1a2e;
-  --primary: #ff6b9d;
-  --secondary: #c44569;
-  --accent: #ffd1dc;
-  --dark: #2d2d44;
+  --foreground: #2d2d44;
+  --muted: #5b5b73;
+  --brand: #e0457b; /* logo pink: large shapes only, too light for small text */
+  --brand-strong: #b92a5e; /* text and buttons */
+  --blush: #ffe3ec;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
-  --color-dark: var(--dark);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-blush: var(--blush);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1a1a2e;
-    --foreground: #fdf6f9;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -33,76 +31,31 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 3px;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--accent);
+/* Garments hang from the rail and swing when touched */
+.hanging {
+  transform-origin: 50% 0;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border-radius: 4px;
+@media (prefers-reduced-motion: no-preference) {
+  .hanging:hover,
+  .hanging:focus-visible {
+    animation: swing 0.9s ease-in-out;
+  }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--secondary);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Animated gradient background */
-.animated-gradient {
-  background: linear-gradient(-45deg, #ff6b9d, #ffd1dc, #c44569, #ff8fab);
-  background-size: 400% 400%;
-  animation: gradient 15s ease infinite;
-}
-
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Floating animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-
-.float-animation {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Sparkle effect */
-@keyframes sparkle {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.2); }
-}
-
-.sparkle {
-  animation: sparkle 2s ease-in-out infinite;
-}
-
-/* Pulse glow */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 157, 0.4); }
-  50% { box-shadow: 0 0 40px rgba(255, 107, 157, 0.8); }
-}
-
-.pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
+@keyframes swing {
+  25% { transform: rotate(2.5deg); }
+  55% { transform: rotate(-1.5deg); }
+  80% { transform: rotate(0.6deg); }
 }
