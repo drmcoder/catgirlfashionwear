@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import { useRef } from "react";
 
 // Animation variants
@@ -32,12 +33,21 @@ const scaleIn = {
   visible: { opacity: 1, scale: 1, transition: { duration: 0.5 } },
 };
 
-// Cat SVG Icon Component
+// Brand mark: a clothes hanger that is also a cat (same drawing as public/logo-mark.svg)
 function CatIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 64 64" fill="currentColor">
-      <path d="M32 4C18 4 8 18 8 32c0 10 6 18 14 22v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c8-4 14-12 14-22C56 18 46 4 32 4zm-8 36c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm16 0c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm-8 8c-3 0-6-2-6-4h12c0 2-3 4-6 4z" />
-      <path d="M12 8L4 20c0 0 4 4 8 2V8zm40 0l8 12c0 0-4 4-8 2V8z" />
+    <svg
+      className={className}
+      viewBox="0 0 240 240"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={15}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M101 32a19 19 0 1 1 19 19V83L87 92L45 55C30 84 19 113 19 144C19 193 65 221 120 221S221 193 221 144C221 113 210 84 195 55L153 92L120 83" />
+      <path d="M60 152q20 21 40 0M140 152q20 21 40 0" />
     </svg>
   );
 }
@@ -91,10 +101,14 @@ function Navbar() {
             className="flex items-center gap-2"
             whileHover={{ scale: 1.05 }}
           >
-            <CatIcon className="w-8 h-8 text-pink-500" />
-            <span className="text-xl font-bold gradient-text">
-              CatGirl Fashion
-            </span>
+            <Image
+              src="/logo.svg"
+              alt="CatGirl Fashion Wear"
+              width={656}
+              height={240}
+              loading="eager"
+              className="h-12 w-auto"
+            />
           </motion.div>
 
           <div className="hidden md:flex items-center gap-8">
@@ -964,17 +978,26 @@ function ContactSection() {
 
               <div className="space-y-6">
                 {[
-                  { icon: "📍", label: "Address", value: "123 Fashion Street, Tokyo, Japan" },
-                  { icon: "📧", label: "Email", value: "hello@catgirlfashion.com" },
-                  { icon: "📱", label: "Phone", value: "+1 (555) 123-4567" },
+                  { icon: "📍", label: "Address", value: "Sanjauli, Shimla, Himachal Pradesh 171006, India" },
+                  { icon: "📧", label: "Email", value: "manojthakur6796@gmail.com", href: "mailto:manojthakur6796@gmail.com" },
+                  { icon: "📱", label: "WhatsApp", value: "+91 98827 15421", href: "https://wa.me/919882715421" },
                   { icon: "⏰", label: "Hours", value: "Mon - Fri: 9AM - 6PM" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-start gap-4">
                     <span className="text-2xl">{item.icon}</span>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-sm text-gray-500">{item.label}</div>
-                      <div className="font-medium text-gray-900">
-                        {item.value}
+                      <div className="font-medium text-gray-900 break-words">
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            className="hover:text-pink-500 transition-colors"
+                          >
+                            {item.value}
+                          </a>
+                        ) : (
+                          item.value
+                        )}
                       </div>
                     </div>
                   </div>
@@ -987,20 +1010,25 @@ function ContactSection() {
               <h3 className="text-xl font-bold text-gray-900 mb-6">
                 Follow Us
               </h3>
-              <div className="flex gap-4">
-                {["Instagram", "Twitter", "TikTok", "Pinterest"].map(
-                  (social) => (
-                    <motion.a
-                      key={social}
-                      href="#"
-                      className="w-12 h-12 bg-gradient-to-br from-pink-400 to-rose-400 rounded-full flex items-center justify-center text-white font-bold shadow-lg shadow-pink-200"
-                      whileHover={{ scale: 1.1, y: -5 }}
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      {social[0]}
-                    </motion.a>
-                  )
-                )}
+              <div className="flex flex-wrap gap-4">
+                {[
+                  { name: "Facebook", href: "https://www.facebook.com/CATGIRLFASHIONSTORE/" },
+                  { name: "Instagram", href: "#" },
+                  { name: "Twitter", href: "#" },
+                  { name: "TikTok", href: "#" },
+                  { name: "Pinterest", href: "#" },
+                ].map((social) => (
+                  <motion.a
+                    key={social.name}
+                    href={social.href}
+                    aria-label={social.name}
+                    className="w-12 h-12 bg-gradient-to-br from-pink-400 to-rose-400 rounded-full flex items-center justify-center text-white font-bold shadow-lg shadow-pink-200"
+                    whileHover={{ scale: 1.1, y: -5 }}
+                    whileTap={{ scale: 0.9 }}
+                  >
+                    {social.name[0]}
+                  </motion.a>
+                ))}
               </div>
             </div>
           </motion.div>
@@ -1019,8 +1047,13 @@ function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <CatIcon className="w-8 h-8 text-pink-400" />
-              <span className="text-xl font-bold">CatGirl Fashion</span>
+              <Image
+                src="/logo-white.svg"
+                alt="CatGirl Fashion Wear"
+                width={656}
+                height={240}
+                className="h-16 w-auto"
+              />
             </div>
             <p className="text-gray-400 leading-relaxed">
               Trendy cat-inspired fashion for the modern cat lover. Express your
