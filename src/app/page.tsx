@@ -4,6 +4,8 @@ import { address, shop, whatsapp, whatsappBase } from "./shop";
 
 const pinkButton =
   "inline-flex min-h-12 items-center justify-center rounded-full bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 text-center font-semibold text-white shadow-lg shadow-pink-500/30";
+const outlineButton =
+  "inline-flex min-h-12 items-center justify-center rounded-full border-2 border-pink-600 bg-white text-center font-semibold text-pink-700";
 const press = "transition motion-safe:hover:scale-105 motion-safe:active:scale-95";
 const lift = "transition-transform duration-300 motion-safe:hover:-translate-y-2.5";
 const askAnything = whatsapp(`Hi ${shop.name}, I have a question.`);
@@ -15,23 +17,49 @@ const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
+// Line icons drawn to match the logo: one stroke, round ends
+const icons = {
+  tag: "M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM7.5 7.5h.01",
+  chat: "M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5zM8.5 10h7M8.5 13.5h4.5",
+  pin: "M12 21s7-6.3 7-11.5a7 7 0 1 0-14 0C5 14.7 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V12l3 2",
+  mail: "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3.5 6.5 12 13l8.5-6.5",
+};
+
+function Icon({ name, className }: { name: keyof typeof icons; className: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={`shrink-0 ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={icons[name]} />
+    </svg>
+  );
+}
+
 const features = [
-  { icon: "🏷️", title: "Affordable Prices", description: "Fashionable, high-quality clothes at affordable prices is our vision." },
-  { icon: "💬", title: "Ask on WhatsApp", description: "Send a message to ask about price, size and colour." },
-  { icon: "📍", title: "Easy to Find", description: "Visit us in Main Bazar, Sanjauli, Shimla." },
-  { icon: "⏰", title: "Open All Week", description: "Monday to Saturday 9 am to 9 pm, Sunday 2 pm to 9 pm." },
-];
+  { icon: "tag", title: "Affordable prices", description: "Fashionable, high-quality clothes" },
+  { icon: "chat", title: "Ask on WhatsApp", description: "Price, size and colour" },
+  { icon: "pin", title: "Easy to find", description: "Main Bazar, Sanjauli" },
+  { icon: "clock", title: "Open all week", description: "Sunday from 2 pm" },
+] as const;
 
 // Photos from the owner. No prices or materials here unless the owner confirms them.
 const winter = [
-  { name: "Red Puffer Jacket", photo: "red-puffer-jacket" },
   { name: "Heart Cardigan", photo: "heart-cardigan" },
+  { name: "1949 Sweatshirt", photo: "grey-1949-sweatshirt" },
   { name: "Denim Jacket, Soft Collar", photo: "denim-jacket-soft-collar" },
   { name: "Black Puffer Jacket", photo: "black-puffer-jacket" },
   { name: "Cream Jacket, Brown Collar", photo: "cream-toggle-jacket" },
   { name: "Red Zip Hoodie", photo: "red-zip-hoodie" },
   { name: "Beige Belted Jacket", photo: "beige-belted-jacket" },
-  { name: "1949 Sweatshirt", photo: "grey-1949-sweatshirt" },
+  { name: "Red Puffer Jacket", photo: "red-puffer-jacket" },
   { name: "Blue Zip Hoodie", photo: "blue-hoodie" },
   { name: "Tan Jacket, Dark Collar", photo: "tan-jacket" },
   { name: "Maroon Long Coat", photo: "maroon-coat" },
@@ -118,6 +146,12 @@ const sparkles = [
   [10, 15], [85, 20], [25, 45], [70, 35], [45, 90], [15, 65], [90, 55], [35, 8], [60, 78], [80, 85],
 ];
 
+const heroPhotos = [
+  { photo: "white-button-top", alt: "White button top", tilt: "-rotate-6" },
+  { photo: "heart-cardigan", alt: "Cream cardigan with red hearts", tilt: "z-10 -translate-y-3" },
+  { photo: "red-zip-hoodie", alt: "Red zip hoodie", tilt: "rotate-6" },
+];
+
 function HeroSection() {
   return (
     <section
@@ -141,8 +175,8 @@ function HeroSection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-5xl text-center">
-        <div className="hero-enter space-y-8">
+      <div className="hero-enter relative z-10 mx-auto grid w-full max-w-6xl gap-x-12 gap-y-8 text-center lg:grid-cols-2 lg:text-left">
+        <div className="lg:self-end">
           {/* Decorative: the header logo already names the shop. The SVG animates itself and stops for reduced motion. */}
           <Image
             src="/logo-animated.svg"
@@ -150,68 +184,74 @@ function HeroSection() {
             width={264}
             height={254}
             loading="eager"
-            className="mx-auto mb-4 h-24 w-auto md:h-36"
+            className="mx-auto h-20 w-auto md:h-28 lg:mx-0"
           />
-          <p>
-            <span className="inline-flex items-center gap-2 rounded-full bg-pink-100 px-4 py-2 text-sm font-medium text-pink-800">
-              <span aria-hidden="true">✨</span> Born 2 Fashion, since 2021
-            </span>
-          </p>
-          <h1 className="font-bold tracking-tight">
-            <span className="block text-5xl text-gray-900 md:text-7xl lg:text-8xl">Unleash Your</span>
-            <span className="gradient-text block pb-2 text-5xl md:text-7xl lg:text-8xl">Inner Cat Girl</span>
-            <span className="mt-4 block text-xl tracking-normal text-gray-800 md:text-3xl">
+          <h1 className="mt-4 font-bold tracking-tight">
+            <span className="block text-5xl text-gray-900 md:text-7xl lg:text-6xl xl:text-7xl">Unleash Your</span>
+            <span className="gradient-text block pb-2 text-5xl md:text-7xl lg:text-6xl xl:text-7xl">Inner Cat Girl</span>
+            <span className="mt-2 block text-xl tracking-normal text-gray-800 md:text-2xl">
               Fashion store in Sanjauli, Shimla
             </span>
           </h1>
-          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-700 md:text-xl">
-            Fashionable, high-quality clothes at affordable prices. Find winter jackets, coats, hoodies and
-            sweatshirts, summer tops and jeans at {shop.name} in Main Bazar, Sanjauli.
+          <p className="mt-3 text-lg leading-relaxed text-gray-700 md:text-xl">
+            Fashionable, high-quality clothes at affordable prices.
           </p>
-          <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <a href="#collection" className={`${pinkButton} px-8 py-4 text-lg ${press}`}>
-              Explore Collection
-            </a>
-            <a
-              href={askAnything}
-              className={`inline-flex items-center justify-center rounded-full border-2 border-pink-200 bg-white px-8 py-4 text-lg font-semibold text-gray-900 hover:border-pink-400 ${press}`}
-            >
-              Message on WhatsApp
-            </a>
-          </div>
+        </div>
+        <div className="mx-auto flex w-full max-w-sm items-center justify-center pt-3 lg:row-span-2 lg:max-w-none lg:self-center">
+          {heroPhotos.map((item) => (
+            <Image
+              key={item.photo}
+              src={`/products/${item.photo}.jpg`}
+              alt={item.alt}
+              width={480}
+              height={600}
+              loading="eager"
+              sizes="(min-width: 1024px) 230px, 140px"
+              className={`relative -mx-2 h-auto w-[36%] rounded-2xl border-4 border-white shadow-xl shadow-pink-300/50 lg:rounded-3xl ${item.tilt}`}
+            />
+          ))}
+        </div>
+        <div className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+          <a href="#collection" className={`${pinkButton} px-8 py-4 text-lg ${press}`}>
+            Explore Collection
+          </a>
+          <a href={askAnything} className={`${outlineButton} px-8 py-4 text-lg ${press}`}>
+            Message on WhatsApp
+          </a>
         </div>
       </div>
     </section>
   );
 }
 
-// Products shown per season before the "Show more" button
-const FIRST = 6;
+// Products shown per season before the "Show more" button. With the first one large,
+// five fill the grid exactly on phones (2 columns) and on desktop (4 columns).
+const FIRST = 5;
 
-function ProductGrid({ products }: { products: { name: string; photo: string }[] }) {
+function ProductGrid({ products, feature = false }: { products: { name: string; photo: string }[]; feature?: boolean }) {
   return (
     <ul
-      className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3"
+      className={`grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 ${feature ? "[&>:first-child]:col-span-2 lg:[&>:first-child]:row-span-2" : ""}`}
     >
-      {products.map((product) => (
+      {products.map((product, i) => (
         <li key={product.photo} className={`reveal-pop ${lift}`}>
           <a
             href={whatsapp(`Hi ${shop.name}, what is the price of the "${product.name}" on your website? Which sizes do you have?`)}
             className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-xl shadow-pink-100/50"
           >
-            <span className="relative block overflow-hidden">
+            <span className={`relative block overflow-hidden ${feature && i === 0 ? "aspect-square lg:aspect-auto lg:min-h-0 lg:flex-1" : ""}`}>
               <Image
                 src={`/products/${product.photo}.jpg`}
                 alt={`${product.name} at ${shop.name}`}
                 width={480}
                 height={600}
-                sizes="(min-width: 1024px) 350px, 50vw"
-                className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
+                sizes={feature && i === 0 ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 270px, 50vw"}
+                className={`w-full transition-transform duration-300 group-hover:scale-105 ${feature && i === 0 ? "h-full object-cover lg:absolute lg:inset-0" : "h-auto"}`}
               />
             </span>
-            <span className="flex grow flex-col justify-between gap-3 p-4 sm:p-6">
+            <span className={`flex flex-col justify-between gap-3 p-4 ${feature && i === 0 ? "" : "grow"}`}>
               <span className="font-bold text-gray-900 sm:text-lg">{product.name}</span>
-              <span className={`${pinkButton} px-4 text-base`}>Ask Price</span>
+              <span className={`${outlineButton} px-4 transition-colors group-hover:bg-pink-50`}>Ask Price</span>
             </span>
           </a>
         </li>
@@ -239,10 +279,10 @@ function CollectionSection() {
         {seasons.map((season) => (
           <div key={season.id} id={season.id} className="mb-16">
             <h3 className="mb-8 text-center text-2xl font-bold text-gray-900 md:text-3xl">{season.title}</h3>
-            <ProductGrid products={season.products.slice(0, FIRST)} />
+            <ProductGrid products={season.products.slice(0, FIRST)} feature />
             {season.products.length > FIRST && (
               <details className="group/more mt-8 text-center">
-                <summary className="inline-flex min-h-12 cursor-pointer list-none items-center rounded-full border-2 border-pink-600 bg-white px-8 text-lg font-semibold text-pink-700 [&::-webkit-details-marker]:hidden">
+                <summary className={`${outlineButton} cursor-pointer list-none px-8 text-lg [&::-webkit-details-marker]:hidden`}>
                   <span className="group-open/more:hidden">
                     Show {season.products.length - FIRST} more {season.id} styles
                   </span>
@@ -314,22 +354,19 @@ function VideoSection() {
 
 function FeaturesSection() {
   return (
-    <section className="bg-white px-4 py-16 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        <Heading eyebrow="Why Choose Us" title="Fashion That" accent="Purrs" />
-        <div className="grid gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className={`reveal-pop ${lift} rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 to-white p-6 shadow-lg shadow-pink-100/50 sm:p-8`}
-            >
-              <div className="mb-4 text-5xl" aria-hidden="true">{feature.icon}</div>
-              <h3 className="mb-2 text-xl font-bold text-gray-900">{feature.title}</h3>
-              <p className="leading-relaxed text-gray-700">{feature.description}</p>
+    <section className="border-y border-pink-100 bg-white px-4 py-8">
+      <h2 className="sr-only">Why shop with us</h2>
+      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
+        {features.map((feature) => (
+          <li key={feature.title} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <Icon name={feature.icon} className="h-8 w-8 text-pink-600" />
+            <div>
+              <h3 className="font-bold text-gray-900">{feature.title}</h3>
+              <p className="text-gray-700">{feature.description}</p>
             </div>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -372,10 +409,20 @@ function AboutSection() {
             To provide fashionable, high-quality clothes at affordable prices.
           </p>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-gray-700">
-            {story.map((paragraph) => (
+            {story.slice(0, 2).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <p>Find us in Main Bazar, Sanjauli, under the lit-up Cat Girl sign.</p>
+            <details className="group/story">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center font-semibold text-pink-700 underline underline-offset-4 [&::-webkit-details-marker]:hidden">
+                <span className="group-open/story:hidden">Read our full story</span>
+                <span className="hidden group-open/story:inline">Show less</span>
+              </summary>
+              <div className="mt-2 space-y-4">
+                {story.slice(2).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </details>
           </div>
           <a href={shop.maps} className={`${pinkButton} mt-8 px-8 py-4 text-lg ${press}`}>
             Find Us on Google Maps
@@ -393,10 +440,15 @@ function QuestionsSection() {
         <Heading eyebrow="Good to Know" title="Your Questions," accent="Answered" />
         <div className="space-y-4">
           {questions.map((item) => (
-            <div key={item.q} className="rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 to-white p-6">
-              <h3 className="text-lg font-bold text-gray-900">{item.q}</h3>
-              <p className="mt-2 leading-relaxed text-gray-700">{item.a}</p>
-            </div>
+            <details key={item.q} className="group/q rounded-2xl border border-pink-100 bg-pink-50">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-lg font-bold text-gray-900">{item.q}</h3>
+                <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-pink-700 group-open/q:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <p className="px-5 pb-5 leading-relaxed text-gray-700">{item.a}</p>
+            </details>
           ))}
         </div>
       </div>
@@ -406,10 +458,10 @@ function QuestionsSection() {
 
 function ContactSection() {
   const info = [
-    { icon: "📍", label: "Address", value: address, href: shop.maps },
-    { icon: "📱", label: "WhatsApp", value: shop.phoneDisplay, href: whatsappBase },
-    { icon: "📧", label: "Email", value: shop.email, href: `mailto:${shop.email}` },
-  ];
+    { icon: "pin", label: "Address", value: address, href: shop.maps },
+    { icon: "chat", label: "WhatsApp", value: shop.phoneDisplay, href: whatsappBase },
+    { icon: "mail", label: "Email", value: shop.email, href: `mailto:${shop.email}` },
+  ] as const;
   const social = [
     { name: "Instagram", href: shop.instagram },
     { name: "Facebook", href: shop.facebook },
@@ -454,7 +506,7 @@ function ContactSection() {
               <div className="space-y-5">
                 {info.map((item) => (
                   <div key={item.label} className="flex items-start gap-4">
-                    <span className="text-2xl" aria-hidden="true">{item.icon}</span>
+                    <Icon name={item.icon} className="h-7 w-7 text-pink-600" />
                     <div className="min-w-0">
                       <div className="text-gray-600">{item.label}</div>
                       <a
@@ -467,7 +519,7 @@ function ContactSection() {
                   </div>
                 ))}
                 <div className="flex items-start gap-4">
-                  <span className="text-2xl" aria-hidden="true">⏰</span>
+                  <Icon name="clock" className="h-7 w-7 text-pink-600" />
                   <div>
                     <div className="text-gray-600">Opening hours</div>
                     {shop.hours.map((h) => (
@@ -518,9 +570,9 @@ export default function Home() {
       <main>
         <HeroSection />
         <div>
+          <FeaturesSection />
           <CollectionSection />
           <VideoSection />
-          <FeaturesSection />
           <AboutSection />
           <QuestionsSection />
           <ContactSection />
@@ -531,10 +583,7 @@ export default function Home() {
             aria-label="Message us on WhatsApp"
             className="sticky bottom-4 z-40 -mt-14 ml-auto mr-4 flex h-14 w-14 items-center justify-center rounded-full bg-pink-600 text-white shadow-lg shadow-pink-900/30 ring-2 ring-white md:hidden"
           >
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z" />
-              <path d="M8.5 10h7M8.5 13.5h4.5" />
-            </svg>
+            <Icon name="chat" className="h-7 w-7" />
           </a>
         </div>
       </main>
