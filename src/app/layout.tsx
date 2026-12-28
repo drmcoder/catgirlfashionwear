@@ -9,7 +9,7 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const title = `${shop.name} | Fashion Store in Sanjauli, Shimla`;
+const title = `Women’s Fashion in Sanjauli, Shimla | ${shop.name}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(shop.url),

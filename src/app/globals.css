@@ -40,20 +40,52 @@ body {
   color: var(--secondary);
 }
 
-/* Animated gradient background */
+/* Moves with transform only, so the browser never repaints it */
 .animated-gradient {
-  background: linear-gradient(-45deg, #ff6b9d, #ffd1dc, #c44569, #ff8fab);
-  background-size: 400% 400%;
-  animation: gradient 15s ease infinite;
+  overflow: hidden;
 }
 
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+.animated-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 300%;
+  background: linear-gradient(100deg, #ff6b9d, #ffd1dc, #c44569, #ff8fab);
 }
+
+/* Entrances only move, never fade, so text is readable from the first paint.
+   They use "transform"; Tailwind hover effects use "translate" and "scale", so both work together. */
+@media (prefers-reduced-motion: no-preference) {
+  .animated-gradient::before { animation: gradient 15s ease-in-out infinite alternate; }
+  .sparkle { animation: sparkle 2s ease-in-out infinite; }
+  .drift { animation: drift 8s ease-in-out infinite; }
+  .drift-back { animation: drift 10s ease-in-out infinite reverse; }
+  .bob { animation: bob 3s ease-in-out infinite; }
+
+  .hero-enter > * { animation: rise 0.6s ease-out both; }
+  .hero-enter > :nth-child(2) { animation-delay: 0.05s; }
+  .hero-enter > :nth-child(3) { animation-delay: 0.17s; }
+  .hero-enter > :nth-child(4) { animation-delay: 0.29s; }
+  .hero-enter > :nth-child(5) { animation-delay: 0.41s; }
+
+  /* Scroll reveals without JavaScript; browsers without support show the content in place */
+  @supports (animation-timeline: view()) {
+    .reveal, .reveal-pop {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    .reveal-pop { animation-name: pop; }
+  }
+}
+
+@keyframes gradient { to { transform: translateX(-66.6%); } }
+@keyframes sparkle { 50% { transform: scale(1.5); } }
+@keyframes drift { 50% { transform: translate(20px, -30px); } }
+@keyframes bob { 50% { transform: translateY(-10px); } }
+@keyframes rise { from { transform: translateY(30px); } }
+@keyframes pop { from { transform: scale(0.9); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animated-gradient { animation: none; }
 }

@@ -1,30 +1,11 @@
-"use client";
-
-import Image from "next/image";
-import { MotionConfig, motion } from "framer-motion";
+import Image, { getImageProps } from "next/image";
 import { MessageForm } from "./message-form";
 import { address, shop, whatsapp, whatsappBase } from "./shop";
 
-const ease = [0.25, 0.46, 0.45, 0.94] as const;
-// Entrances only move, never fade: the server sends these start styles in the HTML,
-// so opacity 0 would hide the page until JavaScript runs.
-const slideUp = {
-  hidden: { y: 30 },
-  visible: { y: 0, transition: { duration: 0.6, ease } },
-};
-const scaleIn = {
-  hidden: { scale: 0.9 },
-  visible: { scale: 1, transition: { duration: 0.5 } },
-};
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
-};
-const inView = { initial: "hidden", whileInView: "visible", viewport: { once: true } } as const;
-
 const pinkButton =
   "inline-flex min-h-12 items-center justify-center rounded-full bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 text-center font-semibold text-white shadow-lg shadow-pink-500/30";
-const press = { whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } };
+const press = "transition motion-safe:hover:scale-105 motion-safe:active:scale-95";
+const lift = "transition-transform duration-300 motion-safe:hover:-translate-y-2.5";
 const askAnything = whatsapp(`Hi ${shop.name}, I have a question.`);
 
 const nav = [
@@ -96,14 +77,14 @@ const questions = [
 
 function Heading({ eyebrow, title, accent }: { eyebrow: string; title: string; accent: string }) {
   return (
-    <motion.div {...inView} variants={stagger} className="mb-12 text-center md:mb-16">
-      <motion.p variants={slideUp} className="text-sm font-semibold uppercase tracking-wider text-pink-700">
+    <div className="mb-12 text-center md:mb-16">
+      <p className="reveal text-sm font-semibold uppercase tracking-wider text-pink-700">
         {eyebrow}
-      </motion.p>
-      <motion.h2 variants={slideUp} className="mt-4 text-4xl font-bold text-gray-900 md:text-5xl">
+      </p>
+      <h2 className="reveal mt-4 text-4xl font-bold text-gray-900 md:text-5xl">
         {title} <span className="gradient-text">{accent}</span>
-      </motion.h2>
-    </motion.div>
+      </h2>
+    </div>
   );
 }
 
@@ -125,9 +106,9 @@ function Navbar() {
             </a>
           ))}
         </nav>
-        <motion.a href={askAnything} className={`${pinkButton} px-5`} {...press}>
+        <a href={askAnything} className={`${pinkButton} px-5 ${press}`}>
           WhatsApp us
-        </motion.a>
+        </a>
       </div>
     </header>
   );
@@ -146,28 +127,22 @@ function HeroSection() {
       <div className="animated-gradient absolute inset-0 opacity-20" />
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {sparkles.map(([left, top], i) => (
-          <motion.div
+          <div
             key={i}
-            className="absolute h-2 w-2 rounded-full bg-pink-300"
-            style={{ left: `${left}%`, top: `${top}%` }}
-            animate={{ scale: [1, 1.5, 1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: i * 0.2 }}
+            className="sparkle absolute h-2 w-2 rounded-full bg-pink-300"
+            style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${i * 0.2}s` }}
           />
         ))}
-        <motion.div
-          className="absolute left-10 top-20 h-32 w-32 rounded-full bg-pink-200 opacity-30 blur-xl"
-          animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        <div
+          className="drift absolute left-10 top-20 h-32 w-32 rounded-full bg-pink-200 opacity-30 blur-xl"
         />
-        <motion.div
-          className="absolute bottom-20 right-10 h-48 w-48 rounded-full bg-rose-300 opacity-30 blur-xl"
-          animate={{ y: [0, 30, 0], x: [0, -20, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        <div
+          className="drift-back absolute bottom-20 right-10 h-48 w-48 rounded-full bg-rose-300 opacity-30 blur-xl"
         />
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl text-center">
-        <motion.div initial="hidden" animate="visible" variants={stagger} className="space-y-8">
+        <div className="hero-enter space-y-8">
           {/* Decorative: the header logo already names the shop. The SVG animates itself and stops for reduced motion. */}
           <Image
             src="/logo-animated.svg"
@@ -177,35 +152,34 @@ function HeroSection() {
             loading="eager"
             className="mx-auto mb-4 h-24 w-auto md:h-36"
           />
-          <motion.p variants={slideUp}>
+          <p>
             <span className="inline-flex items-center gap-2 rounded-full bg-pink-100 px-4 py-2 text-sm font-medium text-pink-800">
               <span aria-hidden="true">✨</span> Born 2 Fashion, since 2021
             </span>
-          </motion.p>
-          <motion.h1 variants={slideUp} className="font-bold tracking-tight">
+          </p>
+          <h1 className="font-bold tracking-tight">
             <span className="block text-5xl text-gray-900 md:text-7xl lg:text-8xl">Unleash Your</span>
             <span className="gradient-text block pb-2 text-5xl md:text-7xl lg:text-8xl">Inner Cat Girl</span>
             <span className="mt-4 block text-xl tracking-normal text-gray-800 md:text-3xl">
               Fashion store in Sanjauli, Shimla
             </span>
-          </motion.h1>
-          <motion.p variants={slideUp} className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-700 md:text-xl">
+          </h1>
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-700 md:text-xl">
             Fashionable, high-quality clothes at affordable prices. Find winter jackets, coats, hoodies and
             sweatshirts, summer tops and jeans at {shop.name} in Main Bazar, Sanjauli.
-          </motion.p>
-          <motion.div variants={slideUp} className="flex flex-col justify-center gap-4 sm:flex-row">
-            <motion.a href="#collection" className={`${pinkButton} px-8 py-4 text-lg`} {...press}>
+          </p>
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
+            <a href="#collection" className={`${pinkButton} px-8 py-4 text-lg ${press}`}>
               Explore Collection
-            </motion.a>
-            <motion.a
+            </a>
+            <a
               href={askAnything}
-              className="inline-flex items-center justify-center rounded-full border-2 border-pink-200 bg-white px-8 py-4 text-lg font-semibold text-gray-900 transition-colors hover:border-pink-400"
-              {...press}
+              className={`inline-flex items-center justify-center rounded-full border-2 border-pink-200 bg-white px-8 py-4 text-lg font-semibold text-gray-900 hover:border-pink-400 ${press}`}
             >
               Message on WhatsApp
-            </motion.a>
-          </motion.div>
-        </motion.div>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -216,13 +190,11 @@ const FIRST = 6;
 
 function ProductGrid({ products }: { products: { name: string; photo: string }[] }) {
   return (
-    <motion.ul
-      {...inView}
-      variants={stagger}
+    <ul
       className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3"
     >
       {products.map((product) => (
-        <motion.li key={product.photo} variants={scaleIn} whileHover={{ y: -10 }}>
+        <li key={product.photo} className={`reveal-pop ${lift}`}>
           <a
             href={whatsapp(`Hi ${shop.name}, what is the price of the "${product.name}" on your website? Which sizes do you have?`)}
             className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-xl shadow-pink-100/50"
@@ -242,9 +214,9 @@ function ProductGrid({ products }: { products: { name: string; photo: string }[]
               <span className={`${pinkButton} px-4 text-base`}>Ask Price</span>
             </span>
           </a>
-        </motion.li>
+        </li>
       ))}
-    </motion.ul>
+    </ul>
   );
 }
 
@@ -252,7 +224,7 @@ function CollectionSection() {
   return (
     <section id="collection" className="bg-gradient-to-b from-white to-pink-50 px-4 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <Heading eyebrow="Our Collection" title="Trending" accent="Styles" />
+        <Heading eyebrow="Our Collection" title="Women’s Jackets, Tops and" accent="Jeans in Sanjauli" />
         <div className="mb-12 flex flex-wrap justify-center gap-4">
           {seasons.map((season) => (
             <a
@@ -284,9 +256,9 @@ function CollectionSection() {
           </div>
         ))}
         <div className="mt-12 text-center">
-          <motion.a href={shop.instagram} className={`${pinkButton} px-8 py-4 text-lg`} {...press}>
+          <a href={shop.instagram} className={`${pinkButton} px-8 py-4 text-lg ${press}`}>
             See More on Instagram
-          </motion.a>
+          </a>
         </div>
       </div>
     </section>
@@ -299,21 +271,31 @@ const clips = [
   { file: "inside", label: "A look inside the shop", width: 532, height: 960, wrap: "mx-auto w-full max-w-xs" },
 ];
 
+// <video poster> skips next/image, so ask it for the resized, compressed URL
+function poster(clip: (typeof clips)[number]) {
+  return getImageProps({
+    src: `/videos/${clip.file}.jpg`,
+    alt: "",
+    width: Math.round(clip.width / 2),
+    height: Math.round(clip.height / 2),
+  }).props.src;
+}
+
 function VideoSection() {
   return (
     <section id="videos" className="bg-pink-50 px-4 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <Heading eyebrow="See the Shop" title="Step" accent="Inside" />
+        <Heading eyebrow="See the Shop" title="Step Inside" accent="Our Sanjauli Shop" />
         <div className="grid items-center gap-8 lg:grid-cols-3">
           {clips.map((clip) => (
-            <motion.figure key={clip.file} {...inView} variants={slideUp} className={clip.wrap}>
+            <figure key={clip.file} className={`reveal ${clip.wrap}`}>
               <video
                 controls
                 loop
                 muted
                 playsInline
                 preload="none"
-                poster={`/videos/${clip.file}.jpg`}
+                poster={poster(clip)}
                 width={clip.width}
                 height={clip.height}
                 aria-label={clip.label}
@@ -322,7 +304,7 @@ function VideoSection() {
                 <source src={`/videos/${clip.file}.mp4`} type="video/mp4" />
               </video>
               <figcaption className="mt-4 text-center text-lg font-medium text-gray-700">{clip.label}</figcaption>
-            </motion.figure>
+            </figure>
           ))}
         </div>
       </div>
@@ -335,20 +317,18 @@ function FeaturesSection() {
     <section className="bg-white px-4 py-16 md:py-24">
       <div className="mx-auto max-w-7xl">
         <Heading eyebrow="Why Choose Us" title="Fashion That" accent="Purrs" />
-        <motion.div {...inView} variants={stagger} className="grid gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {features.map((feature) => (
-            <motion.div
+            <div
               key={feature.title}
-              variants={scaleIn}
-              whileHover={{ y: -10 }}
-              className="rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 to-white p-6 shadow-lg shadow-pink-100/50 sm:p-8"
+              className={`reveal-pop ${lift} rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 to-white p-6 shadow-lg shadow-pink-100/50 sm:p-8`}
             >
               <div className="mb-4 text-5xl" aria-hidden="true">{feature.icon}</div>
               <h3 className="mb-2 text-xl font-bold text-gray-900">{feature.title}</h3>
               <p className="leading-relaxed text-gray-700">{feature.description}</p>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -365,9 +345,9 @@ const story = [
 
 function AboutSection() {
   return (
-    <section id="about" className="overflow-hidden bg-pink-50 px-4 py-16 md:py-24">
+    <section id="about" className="overflow-clip bg-pink-50 px-4 py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <motion.div {...inView} variants={slideUp} className="relative mx-auto w-full max-w-xs md:max-w-sm">
+        <div className="reveal relative mx-auto w-full max-w-xs md:max-w-sm">
           <Image
             src="/shop-window.jpg"
             alt={`Jackets and coats on mannequins in the window of ${shop.name}`}
@@ -376,15 +356,13 @@ function AboutSection() {
             sizes="(min-width: 768px) 384px, 320px"
             className="h-auto w-full rounded-3xl shadow-xl shadow-pink-200"
           />
-          <motion.p
-            className="absolute right-4 top-6 rounded-full bg-white px-4 py-2 font-bold text-pink-700 shadow-lg"
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 3, repeat: Infinity }}
+          <p
+            className="bob absolute right-4 top-6 rounded-full bg-white px-4 py-2 font-bold text-pink-700 shadow-lg"
           >
             Since 2021
-          </motion.p>
-        </motion.div>
-        <motion.div {...inView} variants={slideUp}>
+          </p>
+        </div>
+        <div className="reveal">
           <p className="text-sm font-semibold uppercase tracking-wider text-pink-700">Our Story</p>
           <h2 className="mt-4 text-4xl font-bold text-gray-900 md:text-5xl">
             Trendsetting <span className="gradient-text">in the Hills</span>
@@ -399,10 +377,10 @@ function AboutSection() {
             ))}
             <p>Find us in Main Bazar, Sanjauli, under the lit-up Cat Girl sign.</p>
           </div>
-          <motion.a href={shop.maps} className={`${pinkButton} mt-8 px-8 py-4 text-lg`} {...press}>
+          <a href={shop.maps} className={`${pinkButton} mt-8 px-8 py-4 text-lg ${press}`}>
             Find Us on Google Maps
-          </motion.a>
-        </motion.div>
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -438,11 +416,11 @@ function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="overflow-hidden bg-gradient-to-b from-pink-50 to-white px-4 py-16 md:py-24">
+    <section id="contact" className="overflow-clip bg-gradient-to-b from-pink-50 to-white px-4 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Heading eyebrow="Get In Touch" title="We’d Love to" accent="Hear From You" />
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <motion.div {...inView} variants={slideUp} className="space-y-8">
+          <div className="reveal space-y-8">
             <MessageForm className="rounded-3xl border border-pink-100 bg-white p-6 shadow-xl shadow-pink-100/50 sm:p-8">
               <label htmlFor="message" className="text-xl font-bold text-gray-900">
                 What are you looking for?
@@ -468,9 +446,9 @@ function ContactSection() {
               sizes="(min-width: 1024px) 550px, 100vw"
               className="h-auto w-full rounded-3xl"
             />
-          </motion.div>
+          </div>
 
-          <motion.div {...inView} variants={slideUp} className="space-y-8">
+          <div className="reveal space-y-8">
             <address className="rounded-3xl border border-pink-100 bg-white p-6 not-italic shadow-xl shadow-pink-100/50 sm:p-8">
               <h3 className="mb-6 text-xl font-bold text-gray-900">Contact Information</h3>
               <div className="space-y-5">
@@ -505,13 +483,13 @@ function ContactSection() {
               <h3 className="mb-6 text-xl font-bold text-gray-900">Follow Us</h3>
               <div className="flex flex-wrap gap-4">
                 {social.map((item) => (
-                  <motion.a key={item.name} href={item.href} className={`${pinkButton} px-6`} {...press}>
+                  <a key={item.name} href={item.href} className={`${pinkButton} px-6 ${press}`}>
                     {item.name}
-                  </motion.a>
+                  </a>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
@@ -535,7 +513,7 @@ function Footer() {
 
 export default function Home() {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <Navbar />
       <main>
         <HeroSection />
@@ -561,6 +539,6 @@ export default function Home() {
         </div>
       </main>
       <Footer />
-    </MotionConfig>
+    </>
   );
 }
