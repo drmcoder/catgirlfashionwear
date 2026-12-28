@@ -1,50 +1,55 @@
+"use client";
+
 import Image from "next/image";
+import { MotionConfig, motion } from "framer-motion";
 import { MessageForm } from "./message-form";
-import { address, description, shop, whatsapp, whatsappBase } from "./shop";
+import { address, shop, whatsapp, whatsappBase } from "./shop";
 
-const button =
-  "inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold transition-colors";
-const primary = `${button} bg-brand-strong text-white hover:bg-foreground`;
-const secondary = `${button} border-2 border-foreground hover:bg-foreground hover:text-white`;
-const container = "mx-auto max-w-6xl px-5 sm:px-8";
-const textLink =
-  "inline-flex min-h-11 items-center break-all font-semibold text-brand-strong underline underline-offset-4 hover:text-foreground";
+const ease = [0.25, 0.46, 0.45, 0.94] as const;
+// Entrances only move, never fade: the server sends these start styles in the HTML,
+// so opacity 0 would hide the page until JavaScript runs.
+const slideUp = {
+  hidden: { y: 30 },
+  visible: { y: 0, transition: { duration: 0.6, ease } },
+};
+const scaleIn = {
+  hidden: { scale: 0.9 },
+  visible: { scale: 1, transition: { duration: 0.5 } },
+};
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
+};
+const inView = { initial: "hidden", whileInView: "visible", viewport: { once: true } } as const;
 
-const askAnything = whatsapp("Hi Cat Girl Fashion Store, I have a question.");
+const pinkButton =
+  "inline-flex min-h-12 items-center justify-center rounded-full bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 text-center font-semibold text-white shadow-lg shadow-pink-500/30";
+const press = { whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } };
+const askAnything = whatsapp(`Hi ${shop.name}, I have a question.`);
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${address}`)}`;
 
 const nav = [
+  { label: "Home", href: "#home" },
   { label: "Collection", href: "#collection" },
-  { label: "Questions", href: "#questions" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 
-// Line drawings on a 100 x 100 grid, same round stroke as the logo
-const garments = [
-  {
-    name: "Jackets",
-    path: "M38 18L18 32L12 72H26L31 50V78H69V50L74 72H88L82 32L62 18M38 18L42 34L50 26L58 34L62 18M50 26V78M37 60H43M57 60H63",
-  },
-  {
-    name: "Coats",
-    path: "M38 12L20 24L14 62H27L31 42L27 90H73L69 42L73 62H86L80 24L62 12M38 12L50 40L62 12M50 40V90M35 64H42M58 64H65",
-  },
-  {
-    name: "Hoodies",
-    path: "M36 26L18 38L12 78H26L32 52V86H68V52L74 78H88L82 38L64 26M36 26Q34 10 50 10T64 26Q50 42 36 26ZM42 62H58L63 75H37Z",
-  },
-  {
-    name: "Sweatshirts",
-    path: "M37 20L18 32L12 78H26L32 50V84H68V50L74 78H88L82 32L63 20Q50 32 37 20ZM32 75H68",
-  },
-  {
-    name: "Jeans",
-    path: "M30 12H70L76 88H56L50 42L44 88H24ZM29 24H71",
-  },
-  {
-    name: "Tops",
-    path: "M35 20L13 35L23 52L32 47V86H68V47L77 52L87 35L65 20Q50 34 35 20Z",
-  },
+const features = [
+  { icon: "🧥", title: "Winter Wear", description: "Jackets, coats, hoodies and sweatshirts for Shimla weather." },
+  { icon: "💬", title: "Ask on WhatsApp", description: "Send a message to ask about price, size and colour." },
+  { icon: "📍", title: "Easy to Find", description: "Visit us in Main Bazar, Sanjauli, Shimla." },
+  { icon: "⏰", title: "Open All Week", description: "Monday to Saturday 9 am to 9 pm, Sunday 2 pm to 9 pm." },
+];
+
+// Photographed in the shop window. No prices or materials here unless the owner confirms them.
+const products = [
+  { name: "Tan Jacket, Dark Collar", category: "Jackets", photo: "tan-jacket" },
+  { name: "Maroon Long Coat", category: "Coats", photo: "maroon-coat" },
+  { name: "Denim Jacket, Brown Sleeves", category: "Jackets", photo: "denim-jacket" },
+  { name: "Purple Hooded Coat", category: "Coats", photo: "purple-hooded-coat" },
+  { name: "Brown Jacket, Cream Collar", category: "Jackets", photo: "brown-jacket" },
+  { name: "Beige Hooded Jacket", category: "Jackets", photo: "beige-hooded-jacket" },
 ];
 
 const questions = [
@@ -70,239 +75,339 @@ const questions = [
   },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ClothingStore",
-      "@id": `${shop.url}/#store`,
-      name: shop.name,
-      alternateName: shop.alternateName,
-      description,
-      url: shop.url,
-      logo: `${shop.url}/logo.png`,
-      image: `${shop.url}/shop-sign.jpg`,
-      telephone: shop.phone,
-      email: shop.email,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: shop.street,
-        addressLocality: shop.city,
-        addressRegion: shop.region,
-        postalCode: shop.postalCode,
-        addressCountry: "IN",
-      },
-      openingHoursSpecification: shop.hours.map((h) => ({
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: h.days,
-        opens: h.opens,
-        closes: h.closes,
-      })),
-      sameAs: [shop.facebook, shop.instagram],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${shop.url}/#website`,
-      name: shop.name,
-      url: shop.url,
-      inLanguage: "en-IN",
-      publisher: { "@id": `${shop.url}/#store` },
-    },
-  ],
-};
-
-function Header() {
+function Heading({ eyebrow, title, accent }: { eyebrow: string; title: string; accent: string }) {
   return (
-    <header className="z-20 border-b border-blush bg-white md:sticky md:top-0">
-      <div className={`${container} flex flex-wrap items-center justify-between gap-x-3 py-2 md:gap-x-6`}>
-        <a href="#top" className="inline-flex min-h-12 items-center">
-          <Image
-            src="/logo.svg"
-            alt={shop.name}
-            width={656}
-            height={240}
-            loading="eager"
-            className="h-12 w-auto sm:h-14"
-          />
+    <motion.div {...inView} variants={stagger} className="mb-12 text-center md:mb-16">
+      <motion.p variants={slideUp} className="text-sm font-semibold uppercase tracking-wider text-pink-700">
+        {eyebrow}
+      </motion.p>
+      <motion.h2 variants={slideUp} className="mt-4 text-4xl font-bold text-gray-900 md:text-5xl">
+        {title} <span className="gradient-text">{accent}</span>
+      </motion.h2>
+    </motion.div>
+  );
+}
+
+function Navbar() {
+  return (
+    <header className="z-50 border-b border-pink-100 bg-white/95 backdrop-blur-md md:sticky md:top-0">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 px-4 py-1 sm:px-6 md:gap-x-8 lg:px-8">
+        <a href="#home" className="inline-flex min-h-12 items-center">
+          <Image src="/logo.svg" alt={shop.name} width={656} height={240} loading="eager" className="h-12 w-auto" />
         </a>
-        <nav
-          aria-label="Main"
-          className="order-last -mx-3 flex w-full justify-between md:order-none md:mx-0 md:ml-auto md:w-auto md:gap-2"
-        >
+        <nav aria-label="Main" className="order-last -mx-2 flex w-full justify-between md:order-none md:mx-auto md:w-auto md:gap-4">
           {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-11 items-center px-3 font-medium hover:text-brand-strong"
+              className="inline-flex min-h-11 items-center px-2 font-medium text-gray-700 transition-colors hover:text-pink-700"
             >
               {item.label}
             </a>
           ))}
         </nav>
-        <a href={askAnything} className={`${primary} max-sm:px-4`}>
+        <motion.a href={askAnything} className={`${pinkButton} px-5`} {...press}>
           WhatsApp us
-        </a>
+        </motion.a>
       </div>
     </header>
   );
 }
 
-function Hero() {
+const sparkles = [
+  [10, 15], [85, 20], [25, 45], [70, 35], [45, 90], [15, 65], [90, 55], [35, 8], [60, 78], [80, 85],
+];
+
+function HeroSection() {
   return (
-    <section id="top" className={`${container} grid items-center gap-10 py-12 md:grid-cols-[3fr_2fr] md:py-20`}>
-      <div>
-        <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-7xl">
-          Fashion store in Sanjauli, Shimla
-        </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          {shop.name} sells winter jackets, coats, hoodies, sweatshirts,
-          jeans and tops in Main Bazar, Sanjauli. Tell us what you are looking
-          for on WhatsApp, or come and see us.
-        </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={askAnything} className={primary}>
-            Message us on WhatsApp
-          </a>
-          <a href="#collection" className={secondary}>
-            See what we sell
-          </a>
-        </div>
+    <section
+      id="home"
+      className="relative flex min-h-[80svh] items-center justify-center overflow-hidden px-4 py-16 md:py-24"
+    >
+      <div className="animated-gradient absolute inset-0 opacity-20" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {sparkles.map(([left, top], i) => (
+          <motion.div
+            key={i}
+            className="absolute h-2 w-2 rounded-full bg-pink-300"
+            style={{ left: `${left}%`, top: `${top}%` }}
+            animate={{ scale: [1, 1.5, 1] }}
+            transition={{ duration: 2, repeat: Infinity, delay: i * 0.2 }}
+          />
+        ))}
+        <motion.div
+          className="absolute left-10 top-20 h-32 w-32 rounded-full bg-pink-200 opacity-30 blur-xl"
+          animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute bottom-20 right-10 h-48 w-48 rounded-full bg-rose-300 opacity-30 blur-xl"
+          animate={{ y: [0, 30, 0], x: [0, -20, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        />
       </div>
-      <Image
-        src="/shop-window.jpg"
-        alt="Jackets and coats on mannequins in the window of Cat Girl Fashion Store"
-        width={361}
-        height={640}
-        sizes="(min-width: 768px) 340px, 288px"
-        preload
-        className="mx-auto h-auto w-full max-w-72 rounded-[2rem] md:max-w-[340px]"
-      />
+
+      <div className="relative z-10 mx-auto max-w-5xl text-center">
+        <motion.div initial="hidden" animate="visible" variants={stagger} className="space-y-8">
+          <motion.p variants={slideUp}>
+            <span className="inline-flex items-center gap-2 rounded-full bg-pink-100 px-4 py-2 text-sm font-medium text-pink-800">
+              <span aria-hidden="true">✨</span> Born 2 Fashion, since 2021
+            </span>
+          </motion.p>
+          <motion.h1 variants={slideUp} className="font-bold tracking-tight">
+            <span className="block text-5xl text-gray-900 md:text-7xl lg:text-8xl">Unleash Your</span>
+            <span className="gradient-text block pb-2 text-5xl md:text-7xl lg:text-8xl">Inner Cat Girl</span>
+            <span className="mt-4 block text-xl tracking-normal text-gray-800 md:text-3xl">
+              Fashion store in Sanjauli, Shimla
+            </span>
+          </motion.h1>
+          <motion.p variants={slideUp} className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-700 md:text-xl">
+            {shop.name} sells winter jackets, coats, hoodies, sweatshirts, jeans and tops in Main Bazar, Sanjauli.
+          </motion.p>
+          <motion.div variants={slideUp} className="flex flex-col justify-center gap-4 sm:flex-row">
+            <motion.a href="#collection" className={`${pinkButton} px-8 py-4 text-lg`} {...press}>
+              Explore Collection
+            </motion.a>
+            <motion.a
+              href={askAnything}
+              className="inline-flex items-center justify-center rounded-full border-2 border-pink-200 bg-white px-8 py-4 text-lg font-semibold text-gray-900 transition-colors hover:border-pink-400"
+              {...press}
+            >
+              Message on WhatsApp
+            </motion.a>
+          </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }
 
-function Collection() {
+function CollectionSection() {
   return (
-    <section id="collection" className="bg-white py-16 md:py-24">
-      <div className={container}>
-        <h2 className="text-3xl font-bold tracking-tight md:text-5xl">On the rail</h2>
-        <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-          Pick a type of clothing to ask about styles, sizes and prices on
-          WhatsApp.
-        </p>
-        <ul className="mt-10 grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
-          {garments.map((garment) => (
-            <li key={garment.name} className="border-t-[6px] border-foreground px-1.5 sm:px-2">
+    <section id="collection" className="bg-gradient-to-b from-white to-pink-50 px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <Heading eyebrow="Our Collection" title="Trending" accent="Styles" />
+        <motion.ul
+          {...inView}
+          variants={stagger}
+          className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3"
+        >
+          {products.map((product) => (
+            <motion.li key={product.photo} variants={scaleIn} whileHover={{ y: -10 }}>
               <a
-                href={whatsapp(`Hi Cat Girl Fashion Store, please show me your ${garment.name}.`)}
-                className="hanging group block text-center"
+                href={whatsapp(`Hi ${shop.name}, what is the price of the "${product.name}" on your website? Which sizes do you have?`)}
+                className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-xl shadow-pink-100/50"
               >
-                <svg viewBox="0 0 40 44" className="mx-auto h-11 w-10" fill="none" stroke="var(--brand)" strokeWidth={4} strokeLinecap="round" aria-hidden="true">
-                  <path d="M12 12A8 8 0 1 1 20 20V44" />
-                </svg>
-                <span className="block rounded-3xl bg-blush px-2 pb-5 pt-6 transition-colors group-hover:bg-foreground group-hover:text-white">
-                  <svg viewBox="0 0 100 100" className="mx-auto w-full max-w-24" fill="none" stroke="var(--brand)" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={garment.path} />
-                  </svg>
-                  <span className="mt-4 block text-lg font-bold">{garment.name}</span>
-                  <span className="block text-sm">Ask on WhatsApp</span>
+                <span className="relative block overflow-hidden">
+                  <Image
+                    src={`/products/${product.photo}.jpg`}
+                    alt={`${product.name} at ${shop.name}`}
+                    width={480}
+                    height={600}
+                    sizes="(min-width: 1024px) 350px, 50vw"
+                    className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-sm font-medium text-gray-700">
+                    {product.category}
+                  </span>
+                </span>
+                <span className="flex grow flex-col justify-between gap-3 p-4 sm:p-6">
+                  <span className="font-bold text-gray-900 sm:text-lg">{product.name}</span>
+                  <span className={`${pinkButton} px-4 text-base`}>Ask Price</span>
                 </span>
               </a>
-            </li>
+            </motion.li>
           ))}
-        </ul>
+        </motion.ul>
+        <div className="mt-12 text-center">
+          <p className="mb-6 text-lg text-gray-700">Also in the shop: hoodies, sweatshirts, jeans and tops.</p>
+          <motion.a href={shop.instagram} className={`${pinkButton} px-8 py-4 text-lg`} {...press}>
+            See More on Instagram
+          </motion.a>
+        </div>
       </div>
     </section>
   );
 }
 
-function Questions() {
+function FeaturesSection() {
   return (
-    <section id="questions" className={`${container} grid gap-8 py-16 md:grid-cols-[2fr_3fr] md:py-24`}>
-      <h2 className="text-3xl font-bold tracking-tight text-balance md:text-5xl">
-        Questions customers ask
-      </h2>
-      <div className="divide-y divide-brand/30">
-        {questions.map((item) => (
-          <div key={item.q} className="py-6 first:pt-0">
-            <h3 className="text-xl font-bold">{item.q}</h3>
-            <p className="mt-2 text-lg leading-relaxed text-muted">{item.a}</p>
-          </div>
-        ))}
+    <section className="bg-white px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-7xl">
+        <Heading eyebrow="Why Choose Us" title="Fashion That" accent="Purrs" />
+        <motion.div {...inView} variants={stagger} className="grid gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+          {features.map((feature) => (
+            <motion.div
+              key={feature.title}
+              variants={scaleIn}
+              whileHover={{ y: -10 }}
+              className="rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 to-white p-6 shadow-lg shadow-pink-100/50 sm:p-8"
+            >
+              <div className="mb-4 text-5xl" aria-hidden="true">{feature.icon}</div>
+              <h3 className="mb-2 text-xl font-bold text-gray-900">{feature.title}</h3>
+              <p className="leading-relaxed text-gray-700">{feature.description}</p>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
 }
 
-function Contact() {
+// The owner's own story, lightly shortened
+const story = [
+  `${shop.name} opened in 2021 in the heart of Sanjauli with a simple, bold vision: to bring fresh, stylish, contemporary fashion to the young women of our community.`,
+  "Before that, finding trend-forward Gen Z clothes here meant settling for limited choices or travelling far beyond familiar streets. We saw young women eager to express themselves through bold looks, cozy oversized fits, chic streetwear and everyday statement pieces. So we decided to change that.",
+  "We put together a collection for the energetic, expressive spirit of Gen Z, from aesthetic loungewear to edgy street styles and seasonal must-haves. What started as a small boutique grew into a local spot where young trendsetters find pieces that speak to their style.",
+  "Today we keep growing alongside our community, proving that great style knows no boundaries.",
+];
+
+function AboutSection() {
   return (
-    <section id="contact" className="bg-white py-16 md:py-24">
-      <div className={`${container} grid gap-12 md:grid-cols-2`}>
-        <div>
-          <h2 className="text-3xl font-bold tracking-tight md:text-5xl">Visit or message us</h2>
+    <section id="about" className="overflow-hidden bg-pink-50 px-4 py-16 md:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <motion.div {...inView} variants={slideUp} className="relative mx-auto w-full max-w-xs md:max-w-sm">
           <Image
-            src="/shop-sign.jpg"
-            alt="Lit-up Cat Girl Fashion Store sign above the shop in Main Bazar, Sanjauli"
+            src="/shop-window.jpg"
+            alt={`Jackets and coats on mannequins in the window of ${shop.name}`}
             width={361}
-            height={361}
-            sizes="320px"
-            className="mt-8 h-auto w-full max-w-80 rounded-[2rem]"
+            height={640}
+            sizes="(min-width: 768px) 384px, 320px"
+            className="h-auto w-full rounded-3xl shadow-xl shadow-pink-200"
           />
-          <address className="mt-8 not-italic">
-            <dl className="space-y-5 text-lg">
-              <div>
-                <dt className="text-base text-muted">Address</dt>
-                <dd>
-                  <span className="block font-semibold">{address}</span>
-                  <a href={maps} className={textLink}>Find us on Google Maps</a>
-                </dd>
+          <motion.p
+            className="absolute right-4 top-6 rounded-full bg-white px-4 py-2 font-bold text-pink-700 shadow-lg"
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          >
+            Since 2021
+          </motion.p>
+        </motion.div>
+        <motion.div {...inView} variants={slideUp}>
+          <p className="text-sm font-semibold uppercase tracking-wider text-pink-700">Our Story</p>
+          <h2 className="mt-4 text-4xl font-bold text-gray-900 md:text-5xl">
+            Trendsetting <span className="gradient-text">in the Hills</span>
+          </h2>
+          <div className="mt-6 space-y-4 text-lg leading-relaxed text-gray-700">
+            {story.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p>Find us in Main Bazar, Sanjauli, under the lit-up Cat Girl sign.</p>
+          </div>
+          <motion.a href={maps} className={`${pinkButton} mt-8 px-8 py-4 text-lg`} {...press}>
+            Find Us on Google Maps
+          </motion.a>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function QuestionsSection() {
+  return (
+    <section id="questions" className="bg-white px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-4xl">
+        <Heading eyebrow="Good to Know" title="Your Questions," accent="Answered" />
+        <div className="space-y-4">
+          {questions.map((item) => (
+            <div key={item.q} className="rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 to-white p-6">
+              <h3 className="text-lg font-bold text-gray-900">{item.q}</h3>
+              <p className="mt-2 leading-relaxed text-gray-700">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactSection() {
+  const info = [
+    { icon: "📍", label: "Address", value: address, href: maps },
+    { icon: "📱", label: "WhatsApp", value: shop.phoneDisplay, href: whatsappBase },
+    { icon: "📧", label: "Email", value: shop.email, href: `mailto:${shop.email}` },
+  ];
+  const social = [
+    { name: "Instagram", href: shop.instagram },
+    { name: "Facebook", href: shop.facebook },
+  ];
+
+  return (
+    <section id="contact" className="overflow-hidden bg-gradient-to-b from-pink-50 to-white px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <Heading eyebrow="Get In Touch" title="We’d Love to" accent="Hear From You" />
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+          <motion.div {...inView} variants={slideUp} className="space-y-8">
+            <MessageForm className="rounded-3xl border border-pink-100 bg-white p-6 shadow-xl shadow-pink-100/50 sm:p-8">
+              <label htmlFor="message" className="text-xl font-bold text-gray-900">
+                What are you looking for?
+              </label>
+              <textarea
+                id="message"
+                name="text"
+                required
+                rows={5}
+                placeholder="For example: a winter jacket in size M"
+                className="mt-4 w-full rounded-xl border border-gray-400 bg-white px-4 py-3 text-lg placeholder:text-gray-600"
+              />
+              <button type="submit" className={`${pinkButton} mt-4 w-full cursor-pointer px-8 py-4 text-lg`}>
+                Send on WhatsApp
+              </button>
+              <p className="mt-3 text-gray-700">WhatsApp opens with your message. Press send there to reach us.</p>
+            </MessageForm>
+            <Image
+              src="/shop-sign.jpg"
+              alt={`Lit-up ${shop.name} sign above the shop in Main Bazar, Sanjauli`}
+              width={361}
+              height={361}
+              sizes="361px"
+              className="mx-auto h-auto w-full max-w-[361px] rounded-3xl"
+            />
+          </motion.div>
+
+          <motion.div {...inView} variants={slideUp} className="space-y-8">
+            <address className="rounded-3xl border border-pink-100 bg-white p-6 not-italic shadow-xl shadow-pink-100/50 sm:p-8">
+              <h3 className="mb-6 text-xl font-bold text-gray-900">Contact Information</h3>
+              <div className="space-y-5">
+                {info.map((item) => (
+                  <div key={item.label} className="flex items-start gap-4">
+                    <span className="text-2xl" aria-hidden="true">{item.icon}</span>
+                    <div className="min-w-0">
+                      <div className="text-gray-600">{item.label}</div>
+                      <a
+                        href={item.href}
+                        className="inline-flex min-h-11 items-center font-medium wrap-anywhere text-gray-900 underline decoration-pink-400 underline-offset-4 hover:text-pink-700"
+                      >
+                        {item.value}
+                      </a>
+                    </div>
+                  </div>
+                ))}
+                <div className="flex items-start gap-4">
+                  <span className="text-2xl" aria-hidden="true">⏰</span>
+                  <div>
+                    <div className="text-gray-600">Opening hours</div>
+                    {shop.hours.map((h) => (
+                      <div key={h.label} className="font-medium text-gray-900">
+                        {h.label}, {h.time}
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <div>
-                <dt className="text-base text-muted">Opening hours</dt>
-                {shop.hours.map((h) => (
-                  <dd key={h.label}>
-                    <span className="font-semibold">{h.label}</span>, {h.time}
-                  </dd>
+            </address>
+            <div className="rounded-3xl border border-pink-100 bg-white p-6 shadow-xl shadow-pink-100/50 sm:p-8">
+              <h3 className="mb-6 text-xl font-bold text-gray-900">Follow Us</h3>
+              <div className="flex flex-wrap gap-4">
+                {social.map((item) => (
+                  <motion.a key={item.name} href={item.href} className={`${pinkButton} px-6`} {...press}>
+                    {item.name}
+                  </motion.a>
                 ))}
               </div>
-              <div>
-                <dt className="text-base text-muted">WhatsApp</dt>
-                <dd><a href={whatsappBase} className={textLink}>{shop.phoneDisplay}</a></dd>
-              </div>
-              <div>
-                <dt className="text-base text-muted">Email</dt>
-                <dd><a href={`mailto:${shop.email}`} className={textLink}>{shop.email}</a></dd>
-              </div>
-              <div>
-                <dt className="text-base text-muted">Instagram</dt>
-                <dd><a href={shop.instagram} className={textLink}>{shop.instagramName}</a></dd>
-              </div>
-              <div>
-                <dt className="text-base text-muted">Facebook</dt>
-                <dd><a href={shop.facebook} className={textLink}>CAT GIRL Fashion Store</a></dd>
-              </div>
-            </dl>
-          </address>
+            </div>
+          </motion.div>
         </div>
-        <MessageForm className="self-start rounded-3xl bg-blush p-6 sm:p-8">
-          <label htmlFor="message" className="text-xl font-bold">
-            What are you looking for?
-          </label>
-          <textarea
-            id="message"
-            name="text"
-            required
-            rows={5}
-            placeholder="For example: a winter jacket in size M"
-            className="mt-4 w-full rounded-2xl border-2 border-muted bg-white p-4 text-lg placeholder:text-muted"
-          />
-          <button type="submit" className={`${primary} mt-4 w-full cursor-pointer`}>
-            Continue in WhatsApp
-          </button>
-          <p className="mt-3 text-base text-foreground">
-            WhatsApp opens with your message. Press send there to reach us.
-          </p>
-        </MessageForm>
       </div>
     </section>
   );
@@ -310,10 +415,10 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="bg-foreground py-10 text-white">
-      <div className={`${container} flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between`}>
+    <footer className="bg-gray-900 px-4 py-12 text-white">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <Image src="/logo-white.svg" alt="" width={656} height={240} loading="eager" className="h-16 w-auto self-start" />
-        <p className="leading-relaxed sm:text-right">
+        <p className="leading-relaxed text-gray-300 md:text-right">
           {shop.name}
           <br />
           {address}
@@ -325,19 +430,17 @@ function Footer() {
 
 export default function Home() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
-      <Header />
+    <MotionConfig reducedMotion="user">
+      <Navbar />
       <main>
-        <Hero />
-        <Collection />
-        <Questions />
-        <Contact />
+        <HeroSection />
+        <CollectionSection />
+        <FeaturesSection />
+        <AboutSection />
+        <QuestionsSection />
+        <ContactSection />
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   );
 }
