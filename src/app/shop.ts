@@ -11,7 +11,7 @@ export const shop = {
   facebook: "https://www.facebook.com/CATGIRLFASHIONSTORE/",
   instagram: "https://www.instagram.com/catgirl.fashionstore/",
   instagramName: "@catgirl.fashionstore",
-  street: "Main Bazar, Sanjauli",
+  street: "Khalsa Niwas, Main Bazar, Sanjauli",
   city: "Shimla",
   region: "Himachal Pradesh",
   postalCode: "171006",

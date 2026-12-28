@@ -13,7 +13,7 @@ export const jsonLd = {
       url: shop.url,
       foundingDate: "2021",
       logo: `${shop.url}/logo.png`,
-      image: `${shop.url}/shop-sign.jpg`,
+      image: `${shop.url}/shop-front.jpg`,
       telephone: shop.phone,
       email: shop.email,
       address: {

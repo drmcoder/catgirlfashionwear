@@ -42,8 +42,11 @@ const features = [
   { icon: "⏰", title: "Open All Week", description: "Monday to Saturday 9 am to 9 pm, Sunday 2 pm to 9 pm." },
 ];
 
-// Photographed in the shop window. No prices or materials here unless the owner confirms them.
+// Photographed in the shop. No prices or materials here unless the owner confirms them.
 const products = [
+  { name: "Pink Tracksuit", category: "Tracksuits", photo: "pink-tracksuit" },
+  { name: "Blue Zip Hoodie", category: "Hoodies", photo: "blue-hoodie" },
+  { name: "Cream Sweatshirt, Dark Collar", category: "Sweatshirts", photo: "cream-sweatshirt" },
   { name: "Tan Jacket, Dark Collar", category: "Jackets", photo: "tan-jacket" },
   { name: "Maroon Long Coat", category: "Coats", photo: "maroon-coat" },
   { name: "Denim Jacket, Brown Sleeves", category: "Jackets", photo: "denim-jacket" },
@@ -59,7 +62,7 @@ const questions = [
   },
   {
     q: "What does Cat Girl Fashion Store sell?",
-    a: "Winter jackets, coats, hoodies, sweatshirts, jeans and tops. Message the shop on WhatsApp to see what is in stock today.",
+    a: "Winter jackets, coats, hoodies, sweatshirts, tracksuits, jeans and tops. Message the shop on WhatsApp to see what is in stock today.",
   },
   {
     q: "How do I ask about price, size or colour?",
@@ -220,10 +223,47 @@ function CollectionSection() {
           ))}
         </motion.ul>
         <div className="mt-12 text-center">
-          <p className="mb-6 text-lg text-gray-700">Also in the shop: hoodies, sweatshirts, jeans and tops.</p>
+          <p className="mb-6 text-lg text-gray-700">Also in the shop: more hoodies and sweatshirts, jeans and tops.</p>
           <motion.a href={shop.instagram} className={`${pinkButton} px-8 py-4 text-lg`} {...press}>
             See More on Instagram
           </motion.a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Silent clips the owner filmed. They load only when a visitor presses play.
+const clips = [
+  { file: "window", label: "Our window display", width: 854, height: 480, wrap: "lg:col-span-2" },
+  { file: "inside", label: "A look inside the shop", width: 532, height: 960, wrap: "mx-auto w-full max-w-xs" },
+];
+
+function VideoSection() {
+  return (
+    <section id="videos" className="bg-pink-50 px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <Heading eyebrow="See the Shop" title="Step" accent="Inside" />
+        <div className="grid items-center gap-8 lg:grid-cols-3">
+          {clips.map((clip) => (
+            <motion.figure key={clip.file} {...inView} variants={slideUp} className={clip.wrap}>
+              <video
+                controls
+                loop
+                muted
+                playsInline
+                preload="none"
+                poster={`/videos/${clip.file}.jpg`}
+                width={clip.width}
+                height={clip.height}
+                aria-label={clip.label}
+                className="h-auto w-full rounded-3xl shadow-xl shadow-pink-200"
+              >
+                <source src={`/videos/${clip.file}.mp4`} type="video/mp4" />
+              </video>
+              <figcaption className="mt-4 text-center text-lg font-medium text-gray-700">{clip.label}</figcaption>
+            </motion.figure>
+          ))}
         </div>
       </div>
     </section>
@@ -356,12 +396,12 @@ function ContactSection() {
               <p className="mt-3 text-gray-700">WhatsApp opens with your message. Press send there to reach us.</p>
             </MessageForm>
             <Image
-              src="/shop-sign.jpg"
-              alt={`Lit-up ${shop.name} sign above the shop in Main Bazar, Sanjauli`}
-              width={361}
-              height={361}
-              sizes="361px"
-              className="mx-auto h-auto w-full max-w-[361px] rounded-3xl"
+              src="/shop-front.jpg"
+              alt={`${shop.name} shop front and signs in Main Bazar, Sanjauli`}
+              width={590}
+              height={390}
+              sizes="(min-width: 1024px) 550px, 100vw"
+              className="h-auto w-full rounded-3xl"
             />
           </motion.div>
 
@@ -435,6 +475,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <CollectionSection />
+        <VideoSection />
         <FeaturesSection />
         <AboutSection />
         <QuestionsSection />
