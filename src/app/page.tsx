@@ -26,7 +26,6 @@ const pinkButton =
   "inline-flex min-h-12 items-center justify-center rounded-full bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 text-center font-semibold text-white shadow-lg shadow-pink-500/30";
 const press = { whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } };
 const askAnything = whatsapp(`Hi ${shop.name}, I have a question.`);
-const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${address}`)}`;
 
 const nav = [
   { label: "Home", href: "#home" },
@@ -36,7 +35,7 @@ const nav = [
 ];
 
 const features = [
-  { icon: "🧥", title: "Winter Wear", description: "Jackets, coats, hoodies and sweatshirts for Shimla weather." },
+  { icon: "🏷️", title: "Affordable Prices", description: "Fashionable, high-quality clothes at affordable prices is our vision." },
   { icon: "💬", title: "Ask on WhatsApp", description: "Send a message to ask about price, size and colour." },
   { icon: "📍", title: "Easy to Find", description: "Visit us in Main Bazar, Sanjauli, Shimla." },
   { icon: "⏰", title: "Open All Week", description: "Monday to Saturday 9 am to 9 pm, Sunday 2 pm to 9 pm." },
@@ -44,30 +43,28 @@ const features = [
 
 // Photos from the owner. No prices or materials here unless the owner confirms them.
 const winter = [
-  { name: "Red Puffer Jacket", category: "Jackets", photo: "red-puffer-jacket" },
-  { name: "Heart Cardigan", category: "Cardigans", photo: "heart-cardigan" },
-  { name: "Denim Jacket, Soft Collar", category: "Jackets", photo: "denim-jacket-soft-collar" },
-  { name: "Black Puffer Jacket", category: "Jackets", photo: "black-puffer-jacket" },
-  { name: "Cream Jacket, Brown Collar", category: "Jackets", photo: "cream-toggle-jacket" },
-  { name: "Red Zip Hoodie", category: "Hoodies", photo: "red-zip-hoodie" },
-  { name: "Beige Belted Jacket", category: "Jackets", photo: "beige-belted-jacket" },
-  { name: "1949 Sweatshirt", category: "Sweatshirts", photo: "grey-1949-sweatshirt" },
-  { name: "Pink Tracksuit", category: "Tracksuits", photo: "pink-tracksuit" },
-  { name: "Blue Zip Hoodie", category: "Hoodies", photo: "blue-hoodie" },
-  { name: "Cream Sweatshirt, Dark Collar", category: "Sweatshirts", photo: "cream-sweatshirt" },
-  { name: "Tan Jacket, Dark Collar", category: "Jackets", photo: "tan-jacket" },
-  { name: "Maroon Long Coat", category: "Coats", photo: "maroon-coat" },
-  { name: "Denim Jacket, Brown Sleeves", category: "Jackets", photo: "denim-jacket" },
-  { name: "Purple Hooded Coat", category: "Coats", photo: "purple-hooded-coat" },
-  { name: "Brown Jacket, Cream Collar", category: "Jackets", photo: "brown-jacket" },
-  { name: "Beige Hooded Jacket", category: "Jackets", photo: "beige-hooded-jacket" },
+  { name: "Red Puffer Jacket", photo: "red-puffer-jacket" },
+  { name: "Heart Cardigan", photo: "heart-cardigan" },
+  { name: "Denim Jacket, Soft Collar", photo: "denim-jacket-soft-collar" },
+  { name: "Black Puffer Jacket", photo: "black-puffer-jacket" },
+  { name: "Cream Jacket, Brown Collar", photo: "cream-toggle-jacket" },
+  { name: "Red Zip Hoodie", photo: "red-zip-hoodie" },
+  { name: "Beige Belted Jacket", photo: "beige-belted-jacket" },
+  { name: "1949 Sweatshirt", photo: "grey-1949-sweatshirt" },
+  { name: "Blue Zip Hoodie", photo: "blue-hoodie" },
+  { name: "Tan Jacket, Dark Collar", photo: "tan-jacket" },
+  { name: "Maroon Long Coat", photo: "maroon-coat" },
+  { name: "Denim Jacket, Brown Sleeves", photo: "denim-jacket" },
+  { name: "Purple Hooded Coat", photo: "purple-hooded-coat" },
+  { name: "Brown Jacket, Cream Collar", photo: "brown-jacket" },
+  { name: "Beige Hooded Jacket", photo: "beige-hooded-jacket" },
 ];
 const summer = [
-  { name: "Square Neck Crop Tops", category: "Tops", photo: "square-neck-crop-tops" },
-  { name: "White Button Top", category: "Tops", photo: "white-button-top" },
-  { name: "Brown Off-Shoulder Top", category: "Tops", photo: "brown-off-shoulder-top" },
-  { name: "Wide Leg Jeans", category: "Jeans", photo: "wide-leg-jeans" },
-  { name: "Flared Jeans", category: "Jeans", photo: "flared-jeans" },
+  { name: "Square Neck Crop Tops", photo: "square-neck-crop-tops" },
+  { name: "White Button Top", photo: "white-button-top" },
+  { name: "Brown Off-Shoulder Top", photo: "brown-off-shoulder-top" },
+  { name: "Wide Leg Jeans", photo: "wide-leg-jeans" },
+  { name: "Flared Jeans", photo: "flared-jeans" },
 ];
 const seasons = [
   { id: "winter", title: "Winter Collection", products: winter },
@@ -144,7 +141,7 @@ function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[80svh] items-center justify-center overflow-hidden px-4 py-16 md:py-24"
+      className="relative flex min-h-[80svh] items-center justify-center overflow-hidden px-4 pb-16 pt-8 md:py-16"
     >
       <div className="animated-gradient absolute inset-0 opacity-20" />
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -171,6 +168,15 @@ function HeroSection() {
 
       <div className="relative z-10 mx-auto max-w-5xl text-center">
         <motion.div initial="hidden" animate="visible" variants={stagger} className="space-y-8">
+          {/* Decorative: the header logo already names the shop. The SVG animates itself and stops for reduced motion. */}
+          <Image
+            src="/logo-animated.svg"
+            alt=""
+            width={264}
+            height={254}
+            loading="eager"
+            className="mx-auto mb-4 h-24 w-auto md:h-36"
+          />
           <motion.p variants={slideUp}>
             <span className="inline-flex items-center gap-2 rounded-full bg-pink-100 px-4 py-2 text-sm font-medium text-pink-800">
               <span aria-hidden="true">✨</span> Born 2 Fashion, since 2021
@@ -205,6 +211,43 @@ function HeroSection() {
   );
 }
 
+// Products shown per season before the "Show more" button
+const FIRST = 6;
+
+function ProductGrid({ products }: { products: { name: string; photo: string }[] }) {
+  return (
+    <motion.ul
+      {...inView}
+      variants={stagger}
+      className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3"
+    >
+      {products.map((product) => (
+        <motion.li key={product.photo} variants={scaleIn} whileHover={{ y: -10 }}>
+          <a
+            href={whatsapp(`Hi ${shop.name}, what is the price of the "${product.name}" on your website? Which sizes do you have?`)}
+            className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-xl shadow-pink-100/50"
+          >
+            <span className="relative block overflow-hidden">
+              <Image
+                src={`/products/${product.photo}.jpg`}
+                alt={`${product.name} at ${shop.name}`}
+                width={480}
+                height={600}
+                sizes="(min-width: 1024px) 350px, 50vw"
+                className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
+              />
+            </span>
+            <span className="flex grow flex-col justify-between gap-3 p-4 sm:p-6">
+              <span className="font-bold text-gray-900 sm:text-lg">{product.name}</span>
+              <span className={`${pinkButton} px-4 text-base`}>Ask Price</span>
+            </span>
+          </a>
+        </motion.li>
+      ))}
+    </motion.ul>
+  );
+}
+
 function CollectionSection() {
   return (
     <section id="collection" className="bg-gradient-to-b from-white to-pink-50 px-4 py-16 md:py-24">
@@ -224,42 +267,23 @@ function CollectionSection() {
         {seasons.map((season) => (
           <div key={season.id} id={season.id} className="mb-16">
             <h3 className="mb-8 text-center text-2xl font-bold text-gray-900 md:text-3xl">{season.title}</h3>
-            <motion.ul
-              {...inView}
-              variants={stagger}
-              className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3"
-            >
-              {season.products.map((product) => (
-                <motion.li key={product.photo} variants={scaleIn} whileHover={{ y: -10 }}>
-                  <a
-                    href={whatsapp(`Hi ${shop.name}, what is the price of the "${product.name}" on your website? Which sizes do you have?`)}
-                    className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-xl shadow-pink-100/50"
-                  >
-                    <span className="relative block overflow-hidden">
-                      <Image
-                        src={`/products/${product.photo}.jpg`}
-                        alt={`${product.name} at ${shop.name}`}
-                        width={480}
-                        height={600}
-                        sizes="(min-width: 1024px) 350px, 50vw"
-                        className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
-                      />
-                      <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-sm font-medium text-gray-700">
-                        {product.category}
-                      </span>
-                    </span>
-                    <span className="flex grow flex-col justify-between gap-3 p-4 sm:p-6">
-                      <span className="font-bold text-gray-900 sm:text-lg">{product.name}</span>
-                      <span className={`${pinkButton} px-4 text-base`}>Ask Price</span>
-                    </span>
-                  </a>
-                </motion.li>
-              ))}
-            </motion.ul>
+            <ProductGrid products={season.products.slice(0, FIRST)} />
+            {season.products.length > FIRST && (
+              <details className="group/more mt-8 text-center">
+                <summary className="inline-flex min-h-12 cursor-pointer list-none items-center rounded-full border-2 border-pink-600 bg-white px-8 text-lg font-semibold text-pink-700 [&::-webkit-details-marker]:hidden">
+                  <span className="group-open/more:hidden">
+                    Show {season.products.length - FIRST} more {season.id} styles
+                  </span>
+                  <span className="hidden group-open/more:inline">Show fewer</span>
+                </summary>
+                <div className="mt-8 text-left">
+                  <ProductGrid products={season.products.slice(FIRST)} />
+                </div>
+              </details>
+            )}
           </div>
         ))}
         <div className="mt-12 text-center">
-          <p className="mb-6 text-lg text-gray-700">See more of the shop on Instagram.</p>
           <motion.a href={shop.instagram} className={`${pinkButton} px-8 py-4 text-lg`} {...press}>
             See More on Instagram
           </motion.a>
@@ -375,7 +399,7 @@ function AboutSection() {
             ))}
             <p>Find us in Main Bazar, Sanjauli, under the lit-up Cat Girl sign.</p>
           </div>
-          <motion.a href={maps} className={`${pinkButton} mt-8 px-8 py-4 text-lg`} {...press}>
+          <motion.a href={shop.maps} className={`${pinkButton} mt-8 px-8 py-4 text-lg`} {...press}>
             Find Us on Google Maps
           </motion.a>
         </motion.div>
@@ -404,7 +428,7 @@ function QuestionsSection() {
 
 function ContactSection() {
   const info = [
-    { icon: "📍", label: "Address", value: address, href: maps },
+    { icon: "📍", label: "Address", value: address, href: shop.maps },
     { icon: "📱", label: "WhatsApp", value: shop.phoneDisplay, href: whatsappBase },
     { icon: "📧", label: "Email", value: shop.email, href: `mailto:${shop.email}` },
   ];
@@ -515,12 +539,26 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <CollectionSection />
-        <VideoSection />
-        <FeaturesSection />
-        <AboutSection />
-        <QuestionsSection />
-        <ContactSection />
+        <div>
+          <CollectionSection />
+          <VideoSection />
+          <FeaturesSection />
+          <AboutSection />
+          <QuestionsSection />
+          <ContactSection />
+          {/* Phones only: the header scrolls away there, so this keeps WhatsApp in reach. Sticky inside this
+              wrapper, so it never covers the hero buttons or the footer. */}
+          <a
+            href={askAnything}
+            aria-label="Message us on WhatsApp"
+            className="sticky bottom-4 z-40 -mt-14 ml-auto mr-4 flex h-14 w-14 items-center justify-center rounded-full bg-pink-600 text-white shadow-lg shadow-pink-900/30 ring-2 ring-white md:hidden"
+          >
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z" />
+              <path d="M8.5 10h7M8.5 13.5h4.5" />
+            </svg>
+          </a>
+        </div>
       </main>
       <Footer />
     </MotionConfig>

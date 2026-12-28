@@ -11,6 +11,10 @@ export const shop = {
   facebook: "https://www.facebook.com/CATGIRLFASHIONSTORE/",
   instagram: "https://www.instagram.com/catgirl.fashionstore/",
   instagramName: "@catgirl.fashionstore",
+  // The shop's own Google Maps listing, and its position there
+  maps: "https://maps.app.goo.gl/KX5ic7PHeANrB4RE7",
+  latitude: 31.1030307,
+  longitude: 77.1967624,
   street: "Khalsa Niwas, Main Bazar, Sanjauli",
   city: "Shimla",
   region: "Himachal Pradesh",

@@ -24,6 +24,8 @@ export const jsonLd = {
         postalCode: shop.postalCode,
         addressCountry: "IN",
       },
+      hasMap: shop.maps,
+      geo: { "@type": "GeoCoordinates", latitude: shop.latitude, longitude: shop.longitude },
       openingHoursSpecification: shop.hours.map((h) => ({
         "@type": "OpeningHoursSpecification",
         dayOfWeek: h.days,
