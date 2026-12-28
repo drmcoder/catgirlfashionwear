@@ -6,8 +6,8 @@ export const shop = {
   alternateName: "CatGirl Fashion Wear",
   url: "https://catgirlfashion.co.in",
   email: "manojthakur6796@gmail.com",
-  phone: "+919882715421",
-  phoneDisplay: "+91 98827 15421",
+  phone: "+918278725005",
+  phoneDisplay: "+91 82787 25005",
   facebook: "https://www.facebook.com/CATGIRLFASHIONSTORE/",
   instagram: "https://www.instagram.com/catgirl.fashionstore/",
   instagramName: "@catgirl.fashionstore",
@@ -31,7 +31,7 @@ export const shop = {
 export const address = `${shop.street}, ${shop.city}, ${shop.region} ${shop.postalCode}, India`;
 
 export const description =
-  "Cat Girl Fashion Store in Main Bazar, Sanjauli, Shimla. Winter jackets, coats, hoodies, sweatshirts, jeans and tops. WhatsApp +91 98827 15421.";
+  "Cat Girl Fashion Store in Main Bazar, Sanjauli, Shimla. Winter jackets, coats and hoodies, summer tops and jeans. WhatsApp +91 82787 25005.";
 
 export const whatsappBase = `https://wa.me/${shop.phone.slice(1)}`;
 

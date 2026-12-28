@@ -42,8 +42,16 @@ const features = [
   { icon: "⏰", title: "Open All Week", description: "Monday to Saturday 9 am to 9 pm, Sunday 2 pm to 9 pm." },
 ];
 
-// Photographed in the shop. No prices or materials here unless the owner confirms them.
-const products = [
+// Photos from the owner. No prices or materials here unless the owner confirms them.
+const winter = [
+  { name: "Red Puffer Jacket", category: "Jackets", photo: "red-puffer-jacket" },
+  { name: "Heart Cardigan", category: "Cardigans", photo: "heart-cardigan" },
+  { name: "Denim Jacket, Soft Collar", category: "Jackets", photo: "denim-jacket-soft-collar" },
+  { name: "Black Puffer Jacket", category: "Jackets", photo: "black-puffer-jacket" },
+  { name: "Cream Jacket, Brown Collar", category: "Jackets", photo: "cream-toggle-jacket" },
+  { name: "Red Zip Hoodie", category: "Hoodies", photo: "red-zip-hoodie" },
+  { name: "Beige Belted Jacket", category: "Jackets", photo: "beige-belted-jacket" },
+  { name: "1949 Sweatshirt", category: "Sweatshirts", photo: "grey-1949-sweatshirt" },
   { name: "Pink Tracksuit", category: "Tracksuits", photo: "pink-tracksuit" },
   { name: "Blue Zip Hoodie", category: "Hoodies", photo: "blue-hoodie" },
   { name: "Cream Sweatshirt, Dark Collar", category: "Sweatshirts", photo: "cream-sweatshirt" },
@@ -54,6 +62,17 @@ const products = [
   { name: "Brown Jacket, Cream Collar", category: "Jackets", photo: "brown-jacket" },
   { name: "Beige Hooded Jacket", category: "Jackets", photo: "beige-hooded-jacket" },
 ];
+const summer = [
+  { name: "Square Neck Crop Tops", category: "Tops", photo: "square-neck-crop-tops" },
+  { name: "White Button Top", category: "Tops", photo: "white-button-top" },
+  { name: "Brown Off-Shoulder Top", category: "Tops", photo: "brown-off-shoulder-top" },
+  { name: "Wide Leg Jeans", category: "Jeans", photo: "wide-leg-jeans" },
+  { name: "Flared Jeans", category: "Jeans", photo: "flared-jeans" },
+];
+const seasons = [
+  { id: "winter", title: "Winter Collection", products: winter },
+  { id: "summer", title: "Summer Tops and Jeans", products: summer },
+];
 
 const questions = [
   {
@@ -62,7 +81,7 @@ const questions = [
   },
   {
     q: "What does Cat Girl Fashion Store sell?",
-    a: "Winter jackets, coats, hoodies, sweatshirts, tracksuits, jeans and tops. Message the shop on WhatsApp to see what is in stock today.",
+    a: "Winter jackets, coats, cardigans, hoodies, sweatshirts and tracksuits, plus summer tops and jeans. Message the shop on WhatsApp to see what is in stock today.",
   },
   {
     q: "How do I ask about price, size or colour?",
@@ -165,7 +184,8 @@ function HeroSection() {
             </span>
           </motion.h1>
           <motion.p variants={slideUp} className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-700 md:text-xl">
-            {shop.name} sells winter jackets, coats, hoodies, sweatshirts, jeans and tops in Main Bazar, Sanjauli.
+            Fashionable, high-quality clothes at affordable prices. Find winter jackets, coats, hoodies and
+            sweatshirts, summer tops and jeans at {shop.name} in Main Bazar, Sanjauli.
           </motion.p>
           <motion.div variants={slideUp} className="flex flex-col justify-center gap-4 sm:flex-row">
             <motion.a href="#collection" className={`${pinkButton} px-8 py-4 text-lg`} {...press}>
@@ -190,40 +210,56 @@ function CollectionSection() {
     <section id="collection" className="bg-gradient-to-b from-white to-pink-50 px-4 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Heading eyebrow="Our Collection" title="Trending" accent="Styles" />
-        <motion.ul
-          {...inView}
-          variants={stagger}
-          className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3"
-        >
-          {products.map((product) => (
-            <motion.li key={product.photo} variants={scaleIn} whileHover={{ y: -10 }}>
-              <a
-                href={whatsapp(`Hi ${shop.name}, what is the price of the "${product.name}" on your website? Which sizes do you have?`)}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-xl shadow-pink-100/50"
-              >
-                <span className="relative block overflow-hidden">
-                  <Image
-                    src={`/products/${product.photo}.jpg`}
-                    alt={`${product.name} at ${shop.name}`}
-                    width={480}
-                    height={600}
-                    sizes="(min-width: 1024px) 350px, 50vw"
-                    className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-sm font-medium text-gray-700">
-                    {product.category}
-                  </span>
-                </span>
-                <span className="flex grow flex-col justify-between gap-3 p-4 sm:p-6">
-                  <span className="font-bold text-gray-900 sm:text-lg">{product.name}</span>
-                  <span className={`${pinkButton} px-4 text-base`}>Ask Price</span>
-                </span>
-              </a>
-            </motion.li>
+        <div className="mb-12 flex flex-wrap justify-center gap-4">
+          {seasons.map((season) => (
+            <a
+              key={season.id}
+              href={`#${season.id}`}
+              className="inline-flex min-h-12 items-center rounded-full border-2 border-pink-200 bg-white px-6 font-semibold text-gray-900 hover:border-pink-400"
+            >
+              {season.title}
+            </a>
           ))}
-        </motion.ul>
+        </div>
+        {seasons.map((season) => (
+          <div key={season.id} id={season.id} className="mb-16">
+            <h3 className="mb-8 text-center text-2xl font-bold text-gray-900 md:text-3xl">{season.title}</h3>
+            <motion.ul
+              {...inView}
+              variants={stagger}
+              className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3"
+            >
+              {season.products.map((product) => (
+                <motion.li key={product.photo} variants={scaleIn} whileHover={{ y: -10 }}>
+                  <a
+                    href={whatsapp(`Hi ${shop.name}, what is the price of the "${product.name}" on your website? Which sizes do you have?`)}
+                    className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-xl shadow-pink-100/50"
+                  >
+                    <span className="relative block overflow-hidden">
+                      <Image
+                        src={`/products/${product.photo}.jpg`}
+                        alt={`${product.name} at ${shop.name}`}
+                        width={480}
+                        height={600}
+                        sizes="(min-width: 1024px) 350px, 50vw"
+                        className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-sm font-medium text-gray-700">
+                        {product.category}
+                      </span>
+                    </span>
+                    <span className="flex grow flex-col justify-between gap-3 p-4 sm:p-6">
+                      <span className="font-bold text-gray-900 sm:text-lg">{product.name}</span>
+                      <span className={`${pinkButton} px-4 text-base`}>Ask Price</span>
+                    </span>
+                  </a>
+                </motion.li>
+              ))}
+            </motion.ul>
+          </div>
+        ))}
         <div className="mt-12 text-center">
-          <p className="mb-6 text-lg text-gray-700">Also in the shop: more hoodies and sweatshirts, jeans and tops.</p>
+          <p className="mb-6 text-lg text-gray-700">See more of the shop on Instagram.</p>
           <motion.a href={shop.instagram} className={`${pinkButton} px-8 py-4 text-lg`} {...press}>
             See More on Instagram
           </motion.a>
@@ -297,7 +333,8 @@ function FeaturesSection() {
 // The owner's own story, lightly shortened
 const story = [
   `${shop.name} opened in 2021 in the heart of Sanjauli with a simple, bold vision: to bring fresh, stylish, contemporary fashion to the young women of our community.`,
-  "Before that, finding trend-forward Gen Z clothes here meant settling for limited choices or travelling far beyond familiar streets. We saw young women eager to express themselves through bold looks, cozy oversized fits, chic streetwear and everyday statement pieces. So we decided to change that.",
+  "Before that, we were customers too. We could not find the latest fashion at a price that suited customers like us, so we made up our minds to open a shop and solve that problem.",
+  "Finding trend-forward Gen Z clothes here meant settling for limited choices or travelling far beyond familiar streets. We saw young women eager to express themselves through bold looks, cozy oversized fits, chic streetwear and everyday statement pieces.",
   "We put together a collection for the energetic, expressive spirit of Gen Z, from aesthetic loungewear to edgy street styles and seasonal must-haves. What started as a small boutique grew into a local spot where young trendsetters find pieces that speak to their style.",
   "Today we keep growing alongside our community, proving that great style knows no boundaries.",
 ];
@@ -328,6 +365,10 @@ function AboutSection() {
           <h2 className="mt-4 text-4xl font-bold text-gray-900 md:text-5xl">
             Trendsetting <span className="gradient-text">in the Hills</span>
           </h2>
+          <p className="mt-6 rounded-2xl bg-white p-6 text-xl font-semibold leading-relaxed text-gray-900 shadow-lg shadow-pink-100">
+            <span className="block text-base text-pink-700">Our vision</span>
+            To provide fashionable, high-quality clothes at affordable prices.
+          </p>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-gray-700">
             {story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
